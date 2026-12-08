@@ -9,3 +9,6 @@ class filiere(models.Model):
     code = fields.Char(string='Code', required=True)
     intitule = fields.Char(string='Intitule', required=True)
     cycle = fields.Char(string='Cycle', required=True)
+
+    etudiant_ids = fields.One2many('etudiant', 'filiere_id', string='Etudiants')
+    module_ids = fields.One2many('module', 'filiere_id', string='Modules')
