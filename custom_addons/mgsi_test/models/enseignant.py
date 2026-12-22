@@ -1,16 +1,17 @@
 from odoo import models, fields, api
 
 
-class etudiant(models.Model):
+class enseignant(models.Model):
     _name = 'etudiant'
     _description = 'Model etudiant'
 
-    num_apoge = fields.Char(string='Numero Apogee', required=True)
+    ID_enseignant = fields.Char(string='ID Enseignant', required=True)
     nom = fields.Char(string='Nom', required=True)    
     prenom = fields.Char(string='Prenom', required=True)
     email = fields.Char(string='Email', required=True)
     tel = fields.Char(string='Telephone', required=True)
     ville = fields.Char(string='Ville', required=True)
     image = fields.Binary(string='Image')
+    specialite = fields.Char(string='Specialite', required=True)
 
-    module_ids = fields.Many2many('module', string='Modules')
+    filiere_id = fields.Many2one('filiere', string='Filiere', ondelete='restrict')
