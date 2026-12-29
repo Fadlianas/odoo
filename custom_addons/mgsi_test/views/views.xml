@@ -1,60 +1,188 @@
 <odoo>
   <data>
-    <!-- explicit list view definition -->
-<!--
-    <record model="ir.ui.view" id="mgsi_test.list">
-      <field name="name">mgsi_test list</field>
-      <field name="model">mgsi_test.mgsi_test</field>
+
+    <!--ETUDIANT-->
+    <record id="view_etudiant_list" model="ir.ui.view">
+      <field name="name">etudiant.list</field>
+      <field name="model">etudiant</field>
       <field name="arch" type="xml">
         <list>
-          <field name="name"/>
-          <field name="value"/>
-          <field name="value2"/>
+          <field name="ID_enseignant"/>
+          <field name="nom"/>
+          <field name="prenom"/>
+          <field name="email"/>
+          <field name="tel"/>
+          <field name="ville"/>
+          <field name="specialite"/>
+          <field name="filiere_id"/>
         </list>
       </field>
     </record>
--->
 
-    <!-- actions opening views on models -->
-<!--
-    <record model="ir.actions.act_window" id="mgsi_test.action_window">
-      <field name="name">mgsi_test window</field>
-      <field name="res_model">mgsi_test.mgsi_test</field>
-      <field name="view_mode">list,form</field>
-    </record>
--->
-
-    <!-- server action to the one above -->
-<!--
-    <record model="ir.actions.server" id="mgsi_test.action_server">
-      <field name="name">mgsi_test server</field>
-      <field name="model_id" ref="model_mgsi_test_mgsi_test"/>
-      <field name="state">code</field>
-      <field name="code">
-        action = {
-          "type": "ir.actions.act_window",
-          "view_mode": "list,form",
-          "res_model": model._name,
-        }
+    <record id="view_etudiant_form" model="ir.ui.view">
+      <field name="name">etudiant.form</field>
+      <field name="model">etudiant</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="ID_enseignant"/>
+              <field name="nom"/>
+              <field name="prenom"/>
+              <field name="email"/>
+              <field name="tel"/>
+              <field name="ville"/>
+              <field name="specialite"/>
+              <field name="filiere_id"/>
+              <field name="image" widget="image"/>
+            </group>
+          </sheet>
+        </form>
       </field>
     </record>
--->
 
-    <!-- Top menu item -->
-<!--
-    <menuitem name="mgsi_test" id="mgsi_test.menu_root"/>
--->
-    <!-- menu categories -->
-<!--
-    <menuitem name="Menu 1" id="mgsi_test.menu_1" parent="mgsi_test.menu_root"/>
-    <menuitem name="Menu 2" id="mgsi_test.menu_2" parent="mgsi_test.menu_root"/>
--->
-    <!-- actions -->
-<!--
-    <menuitem name="List" id="mgsi_test.menu_1_list" parent="mgsi_test.menu_1"
-              action="mgsi_test.action_window"/>
-    <menuitem name="Server to list" id="mgsi_test" parent="mgsi_test.menu_2"
-              action="mgsi_test.action_server"/>
--->
+    <record id="action_etudiant" model="ir.actions.act_window">
+      <field name="name">Etudiants</field>
+      <field name="res_model">etudiant</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!--ENSEIGNANT-->
+    <record id="view_enseignant_list" model="ir.ui.view">
+      <field name="name">enseignant.list</field>
+      <field name="model">enseignant</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="num_apoge"/>
+          <field name="nom"/>
+          <field name="prenom"/>
+          <field name="email"/>
+          <field name="tel"/>
+          <field name="ville"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_enseignant_form" model="ir.ui.view">
+      <field name="name">enseignant.form</field>
+      <field name="model">enseignant</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="num_apoge"/>
+              <field name="nom"/>
+              <field name="prenom"/>
+              <field name="email"/>
+              <field name="tel"/>
+              <field name="ville"/>
+              <field name="image" widget="image"/>
+              <field name="module_ids"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_enseignant" model="ir.actions.act_window">
+      <field name="name">Enseignants</field>
+      <field name="res_model">enseignant</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!--FILIERE-->
+    <record id="view_filiere_list" model="ir.ui.view">
+      <field name="name">filiere.list</field>
+      <field name="model">filiere</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="ID_filiere"/>
+          <field name="code"/>
+          <field name="intitule"/>
+          <field name="cycle"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_filiere_form" model="ir.ui.view">
+      <field name="name">filiere.form</field>
+      <field name="model">filiere</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="ID_filiere"/>
+              <field name="code"/>
+              <field name="intitule"/>
+              <field name="cycle"/>
+            </group>
+            <notebook>
+              <page string="Etudiants">
+                <field name="etudiant_ids"/>
+              </page>
+              <page string="Modules">
+                <field name="module_ids"/>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_filiere" model="ir.actions.act_window">
+      <field name="name">Filieres</field>
+      <field name="res_model">filiere</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!--MODULE-->
+    <record id="view_module_list" model="ir.ui.view">
+      <field name="name">module.list</field>
+      <field name="model">module</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="code_module"/>
+          <field name="nom_module"/>
+          <field name="filiere_id"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_module_form" model="ir.ui.view">
+      <field name="name">module.form</field>
+      <field name="model">module</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="code_module"/>
+              <field name="nom_module"/>
+              <field name="description"/>
+              <field name="filiere_id"/>
+              <field name="enseignant_ids"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_module" model="ir.actions.act_window">
+      <field name="name">Modules</field>
+      <field name="res_model">module</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!--MENUS-->
+    <menuitem id="menu_mgsi_root" name="MGSI" sequence="600"/>
+
+    <menuitem id="menu_etudiant" name="Etudiants" parent="menu_mgsi_root" action="action_etudiant"/>
+    <menuitem id="menu_enseignant" name="Enseignants" parent="menu_mgsi_root" action="action_enseignant"/>
+    <menuitem id="menu_filiere" name="Filieres" parent="menu_mgsi_root" action="action_filiere"/>
+    <menuitem id="menu_module" name="Modules" parent="menu_mgsi_root" action="action_module"/>
+
   </data>
 </odoo>

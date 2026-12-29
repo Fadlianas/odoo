@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_etudiant_manager,etudiant manager,etudiant,mgsi_test.group_mgsi_manager,crud,
+access_etudiant_user,etudiant user,etudiant,mgsi_test.group_mgsi_user,r,
+access_enseignant_manager,enseignant manager,enseignant,mgsi_test.group_mgsi_manager,crud,
+access_enseignant_user,enseignant user,enseignant,mgsi_test.group_mgsi_user,r,
+access_filiere_manager,filiere manager,filiere,mgsi_test.group_mgsi_manager,crud,
+access_filiere_user,filiere user,filiere,mgsi_test.group_mgsi_user,r,
+access_module_manager,module manager,module,mgsi_test.group_mgsi_manager,crud,
+access_module_user,module user,module,mgsi_test.group_mgsi_user,r,

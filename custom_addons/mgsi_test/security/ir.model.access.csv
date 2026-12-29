@@ -1,9 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_etudiant_manager,etudiant manager,model_etudiant,mgsi_test.group_mgsi_manager,1,1,1,1
-access_etudiant_user,etudiant user,model_etudiant,mgsi_test.group_mgsi_user,1,0,0,0
-access_enseignant_manager,enseignant manager,model_enseignant,mgsi_test.group_mgsi_manager,1,1,1,1
-access_enseignant_user,enseignant user,model_enseignant,mgsi_test.group_mgsi_user,1,0,0,0
-access_filiere_manager,filiere manager,model_filiere,mgsi_test.group_mgsi_manager,1,1,1,1
-access_filiere_user,filiere user,model_filiere,mgsi_test.group_mgsi_user,1,0,0,0
-access_module_manager,module manager,model_module,mgsi_test.group_mgsi_manager,1,1,1,1
-access_module_user,module user,model_module,mgsi_test.group_mgsi_user,1,0,0,0
